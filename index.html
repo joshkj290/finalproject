@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tune In - An Accessible Music Player</title>
+	<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/styles.css">
+	<script>
+		// pick the theme before the page draws, so it doesn't flash white in dark mode
+		var savedTheme = null;
+		try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+		document.documentElement.dataset.theme = savedTheme ||
+			(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+	</script>
+</head>
+<body>
+
+<a href="#player" class="skip-link">Skip to player</a>
+
+<header>
+	<div class="header-bar">
+		<button id="menu-button" aria-haspopup="dialog" aria-controls="side-menu"><span aria-hidden="true">&#9776;</span> Menu</button>
+		<div class="header-settings">
+			<button id="theme-toggle" aria-pressed="false">Dark mode</button>
+			<button id="song-colors-toggle" aria-pressed="false">Song colors</button>
+		</div>
+	</div>
+	<h1>Tune In</h1>
+	<p>A simple music player you can use with a keyboard, a screen reader, or a mouse.</p>
+	<p><a href="https://open.spotify.com/user/zr6wchdu3lkzx3dss31vagujp?si=501c2c5c07cf4aa0" id="spotify-link">Follow me on Spotify</a></p>
+</header>
+
+<main>
+
+	<section id="player" class="player" aria-labelledby="now-playing-heading">
+		<h2 id="now-playing-heading">Now Playing</h2>
+
+		<button id="cover-button" class="cover-button" aria-haspopup="dialog" aria-controls="cover-dialog">
+			<span class="visually-hidden">Enlarge album cover: </span>
+			<img id="cover" src="images/cover-flower-boy.jpg" alt="">
+		</button>
+		<p><strong id="track-title">Track title</strong><br>
+		by <span id="track-artist">Artist</span></p>
+		<p id="track-count">Track 1 of 8</p>
+
+		<audio id="audio" preload="metadata"></audio>
+
+		<div class="controls">
+			<button id="prev">Previous</button>
+			<button id="play">Play</button>
+			<button id="next">Next</button>
+		</div>
+
+		<p>
+			<label for="seek">Seek</label>
+			<input type="range" id="seek" min="0" max="0" step="1" value="0" aria-valuetext="0 seconds of 0 seconds">
+			<span id="current-time">0:00</span> / <span id="duration">0:00</span>
+		</p>
+
+		<p>
+			<button id="mute" aria-pressed="false">Mute</button>
+			<label for="volume">Volume</label>
+			<input type="range" id="volume" min="0" max="100" step="5" value="80" aria-valuetext="80 percent">
+			<span id="volume-text">80%</span>
+		</p>
+
+		<p id="error-message" role="alert"></p>
+
+		<button id="lyrics-toggle" aria-expanded="false" aria-controls="lyrics">Show lyrics / transcript</button>
+		<div id="lyrics" hidden>
+			<h3>Lyrics / Transcript</h3>
+			<p id="lyrics-text"></p>
+			<p><a id="lyrics-link" href="https://genius.com"></a></p>
+		</div>
+	</section>
+
+	<section aria-labelledby="favorites-heading">
+		<h2 id="favorites-heading">My Favorite Albums</h2>
+		<!-- To add an album: copy one <li> block, change the image, alt text, name, artist and year -->
+		<ul class="favorites">
+			<li>
+				<img src="images/fav1.png" alt="To Pimp a Butterfly album cover: black-and-white photo of a crowd of shirtless men celebrating with money and bottles on the White House lawn">
+				<p><strong>To Pimp a Butterfly</strong><br>Kendrick Lamar (2015)</p>
+			</li>
+			<li>
+				<img src="images/fav2.png" alt="Blonde album cover: Frank Ocean with green hair covering his face with his hand, under the word blond">
+				<p><strong>Blonde</strong><br>Frank Ocean (2016)</p>
+			</li>
+			<li>
+				<img src="images/fav3.png" alt="For Lovers album cover: two people standing on a pebble beach in front of a gray, choppy sea">
+				<p><strong><span lang="ja">恋人へ</span> [For Lovers]</strong><br>Lamp (2004)</p>
+			</li>
+			<li>
+				<img src="images/fav4.png" alt="Soul Lady album cover: Yukika resting her chin on her hand, wearing a sheer pink blouse and large earrings, on a dark purple background">
+				<p><strong><span lang="ko">서울여자</span> [Soul Lady]</strong><br><span lang="ko">유키카</span> (YUKIKA) (2020)</p>
+			</li>
+			<li>
+				<img src="images/fav5.png" alt="Call Me If You Get Lost: The Estate Sale album cover: Tyler, The Creator in a blue cardigan and hat, carrying two suitcases across a desert with a sailboat behind him">
+				<p><strong>CALL ME IF YOU GET LOST: The Estate Sale</strong><br>Tyler, The Creator (2023)</p>
+			</li>
+		</ul>
+	</section>
+
+	<section aria-labelledby="spotify-heading">
+		<h2 id="spotify-heading">My Spotify Playlist</h2>
+		<iframe class="spotify-embed" title="Spotify playlist player" src="https://open.spotify.com/embed/playlist/2lJ5qtgvQKQ4thR1Mg6GiQ?utm_source=generator&amp;si=888604b62d8c40ff" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+	</section>
+
+</main>
+
+<footer>
+	<p>SI 338 Final Project - Joshua John - Fall 2026</p>
+</footer>
+
+<!-- side menu: a <dialog> traps focus while open and closes with Esc -->
+<dialog id="side-menu" class="drawer" aria-labelledby="menu-title">
+	<div class="dialog-inner">
+		<div class="drawer-top">
+			<h2 id="menu-title">Menu</h2>
+			<button class="close-button" data-close="side-menu">Close menu</button>
+		</div>
+
+		<section aria-labelledby="playlist-heading">
+			<h3 id="playlist-heading">Playlist</h3>
+			<ol id="playlist"></ol>
+		</section>
+
+		<section aria-labelledby="shortcuts-heading">
+			<h3 id="shortcuts-heading">Keyboard Shortcuts</h3>
+			<p>These work when this menu is closed and you are not focused on a button or slider. Buttons and sliders also work with Tab, Space, Enter and the arrow keys like normal.</p>
+			<ul>
+				<li><kbd>Space</kbd> or <kbd>K</kbd> - play / pause</li>
+				<li><kbd>Left arrow</kbd> / <kbd>Right arrow</kbd> - go back / forward 5 seconds</li>
+				<li><kbd>Up arrow</kbd> / <kbd>Down arrow</kbd> - volume up / down</li>
+				<li><kbd>M</kbd> - mute / unmute</li>
+				<li><kbd>N</kbd> / <kbd>P</kbd> - next / previous track</li>
+				<li><kbd>L</kbd> - show / hide lyrics</li>
+				<li><kbd>Esc</kbd> - close this menu or the enlarged cover</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="credits-heading">
+			<h3 id="credits-heading">Credits</h3>
+			<p>Songs are used for a class demo only and belong to their artists:</p>
+			<ul>
+				<li>"Boredom" by Tyler, The Creator</li>
+				<li><span lang="es">"BAILE INoLVIDABLE"</span> by Bad Bunny</li>
+				<li>"Oh Yeah" by Steve Lacy</li>
+				<li>"I Can't Help It" by Michael Jackson</li>
+				<li>"What's the Use?" by Mac Miller</li>
+				<li>"X-Wing (Cold Blooded Soul Version)" by Denzel Curry</li>
+				<li>"FEAR." by Kendrick Lamar</li>
+				<li>"LVL" by A$AP Rocky</li>
+			</ul>
+			<p>Album covers belong to their artists and labels.</p>
+		</section>
+	</div>
+</dialog>
+
+<!-- enlarged album cover -->
+<dialog id="cover-dialog" class="lightbox" aria-labelledby="big-cover-caption">
+	<figure class="dialog-inner">
+		<img id="big-cover" src="images/cover-flower-boy.jpg" alt="">
+		<figcaption id="big-cover-caption">Album cover</figcaption>
+		<button class="close-button" data-close="cover-dialog">Close</button>
+	</figure>
+</dialog>
+
+<!-- screen readers read this out loud when the text inside it changes -->
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+<script src="js/player.js"></script>
+</body>
+</html>

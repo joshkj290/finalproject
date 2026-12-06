@@ -1,0 +1,343 @@
+:root {
+	color-scheme: light;
+	--bg: #f7f2e7;          /* off-white cream */
+	--text: #1a1a1a;
+	--accent: #c2410c;      /* dark orange: header background (white text passes contrast) */
+	--accent-line: #ea580c; /* bright orange: borders and sliders */
+	--focus: #1d4ed8;       /* blue focus ring so it stands out from the orange */
+	--line: #1a1a1a;
+	--error: #b91c1c;
+	--button-bg: #fffdf8;
+	--header-text: white;
+	--radius: 10px;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;     /* makes default buttons and sliders dark too */
+	--bg: #1c1b18;
+	--text: #f2ede2;
+	--accent: #9a3412;
+	--accent-line: #fb923c;
+	--focus: #93c5fd;
+	--line: #f2ede2;
+	--error: #ff8080;
+	--button-bg: #2a2824;
+	--header-text: white;
+}
+
+body {
+	font-family: "Satoshi", "Helvetica Neue", Arial, sans-serif;
+	font-size: 1.05rem;
+	background: var(--bg);
+	color: var(--text);
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 10px;
+	line-height: 1.4;
+	accent-color: var(--accent-line); /* orange sliders */
+	transition: background 0.3s, color 0.3s; /* smooth color change between songs */
+}
+
+header {
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: var(--header-text);
+	padding: 20px 28px 28px 28px;
+}
+
+/* menu button on the left, settings on the right */
+.header-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 16px;
+}
+
+/* dark mode + song colors stacked on top of each other */
+.header-settings {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+}
+
+/* buttons, sliders and kbd don't pick up the page font on their own */
+button,
+input,
+kbd {
+	font-family: inherit;
+	font-size: inherit;
+}
+
+/* rounded buttons with an orange hover */
+button {
+	background: var(--button-bg);
+	color: var(--text);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 4px 12px;
+	cursor: pointer;
+	transition: background 0.15s, transform 0.15s;
+}
+
+button:hover:not(:disabled) {
+	background: var(--accent);
+	color: var(--header-text); /* same pair as the header, so it always passes contrast */
+	transform: translateY(-1px);
+}
+
+button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+a:hover {
+	text-decoration-thickness: 3px;
+}
+
+.spotify-embed {
+	border: 0;
+	border-radius: var(--radius);
+}
+
+header h1 {
+	margin: 0;
+}
+
+.player {
+	border: 2px solid var(--accent-line);
+	padding: 10px;
+	max-width: 600px;
+	margin: 15px auto 0 auto; /* centers the box */
+	border-radius: var(--radius);
+	text-align: center;       /* centers everything inside it */
+}
+
+header a {
+	color: var(--header-text);
+}
+
+/* favorite albums: simple row of covers that wraps */
+.favorites {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+
+.favorites li {
+	width: 140px;
+}
+
+.favorites img {
+	width: 140px;
+	height: 140px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.favorites img:hover {
+	transform: scale(1.04);
+	box-shadow: 0 4px 0 var(--accent-line);
+}
+
+#cover {
+	width: 200px;
+	height: 200px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+#seek {
+	width: 300px;
+	vertical-align: middle;
+}
+
+#volume {
+	vertical-align: middle;
+}
+
+#error-message {
+	color: var(--error);
+}
+
+#lyrics {
+	border: 1px dashed gray;
+	border-radius: var(--radius);
+	padding: 0 10px;
+	margin-top: 10px;
+}
+
+#lyrics-text {
+	white-space: pre-line; /* keeps the line breaks in the lyrics */
+}
+
+#playlist button {
+	margin: 3px 0;
+	text-align: left;
+}
+
+/* the track that is playing right now */
+#playlist button[aria-current="true"] {
+	font-weight: bold;
+	border: 2px solid var(--accent-line);
+}
+
+/* thick focus ring so keyboard users can always see where they are */
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* the album cover is a button that opens the big version */
+.cover-button {
+	padding: 0;
+	border: none;
+	background: none;
+	line-height: 0;
+}
+
+.cover-button:hover {
+	background: none;
+	transform: scale(1.03);
+}
+
+/* ---------- dialogs (menu + big cover) ---------- */
+
+dialog {
+	background: var(--bg);
+	color: var(--text);
+	border: none;
+	padding: 0; /* padding lives on .dialog-inner so a click on the dialog itself = click outside */
+}
+
+/* the darkened page behind an open dialog */
+dialog::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.dialog-inner {
+	padding: 20px;
+	margin: 0;
+}
+
+.close-button {
+	padding: 4px 12px;
+}
+
+/* side menu slides in from the left */
+.drawer {
+	margin: 0;
+	height: 100%;
+	max-height: 100%;
+	width: min(380px, 85vw);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	animation: slide-in 0.2s ease-out;
+}
+
+.drawer-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.drawer-top h2 {
+	margin: 0;
+}
+
+@keyframes slide-in {
+	from { transform: translateX(-100%); }
+	to { transform: translateX(0); }
+}
+
+/* big album cover */
+.lightbox {
+	background: transparent;
+	color: white;
+	text-align: center;
+	max-width: 90vw;
+	animation: fade-in 0.2s ease-out;
+}
+
+.lightbox img {
+	width: min(80vmin, 600px);
+	height: auto;
+	border-radius: var(--radius);
+	display: block;
+	margin: 0 auto 10px auto;
+}
+
+.lightbox figcaption {
+	font-weight: bold;
+	margin-bottom: 10px;
+}
+
+@keyframes fade-in {
+	from { opacity: 0; transform: scale(0.95); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+/* the focus ring would disappear on the header, so match the header text */
+header :focus-visible {
+	outline-color: var(--header-text);
+}
+
+.lightbox :focus-visible {
+	outline-color: white;
+}
+
+/* hidden on screen but still read by screen readers */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* skip link shows up only when it gets keyboard focus */
+.skip-link {
+	position: absolute;
+	left: -9999px;
+}
+
+.skip-link:focus {
+	left: 10px;
+	top: 10px;
+	background: yellow;
+	border-radius: 4px;
+	color: black;
+	padding: 5px;
+}
+
+/* reduced motion: the page has no animations, but this makes sure nothing slides or fades */
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* phones */
+@media (max-width: 600px) {
+	#cover {
+		width: 100%;
+		height: auto;
+		max-width: 300px;
+	}
+	#seek {
+		width: 100%;
+	}
+	.controls button {
+		padding: 10px 16px; /* bigger tap targets */
+	}
+}
